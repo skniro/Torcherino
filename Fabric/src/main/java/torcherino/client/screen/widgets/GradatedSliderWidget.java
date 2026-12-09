@@ -26,7 +26,7 @@ public abstract class GradatedSliderWidget extends AbstractSliderButton {
     @Override
     public void setValue(double newValue) {
         double currentValue = this.value;
-        value = Mth.clamp(newValue, 0, 1);
+        value = Math.clamp(newValue, 0, 1);
         if (currentValue != this.value) {
             this.applyValue();
         }

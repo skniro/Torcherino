@@ -17,6 +17,7 @@ pluginManagement {
 }
 
 rootProject.name = 'Torcherino'
-//include("Fabric", "Neoforge")
-include("Fabric", "Forge", "Neoforge")
-include("FabricUnofficial", "ForgeUnofficial", "NeoforgeUnofficial")
+include("Fabric", "Neoforge")
+//include("Fabric", "Forge", "Neoforge")
+include("FabricUnofficial", "NeoforgeUnofficial")
+//include("FabricUnofficial", "ForgeUnofficial", "NeoforgeUnofficial")

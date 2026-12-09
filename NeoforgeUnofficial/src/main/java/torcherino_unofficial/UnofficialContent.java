@@ -7,8 +7,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -142,7 +142,7 @@ public final class UnofficialContent {
                 .mapColor(MapColor.METAL)
                 .forceSolidOn()
                 .strength(3.5F)
-                .sound(SoundType.LANTERN)
+                .sound(BlockSoundSets.LANTERN)
                 .lightLevel(state -> 15)
                 .noOcclusion()
                 .pushReaction(PushReaction.IGNORE_ENTITY)

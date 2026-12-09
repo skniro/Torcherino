@@ -3,7 +3,6 @@ package torcherino.client.screen.widgets;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public abstract class GradatedSliderWidget extends AbstractSliderButton {
     private final float nudgeAmount;
@@ -26,7 +25,7 @@ public abstract class GradatedSliderWidget extends AbstractSliderButton {
     @Override
     public void setValue(double newValue) {
         double currentValue = this.value;
-        value = Mth.clamp(newValue, 0, 1);
+        value = Math.clamp(newValue, 0, 1);
         if (currentValue != this.value) {
             this.applyValue();
         }

@@ -112,7 +112,7 @@ public class TorcherinoBlockEntity extends BlockEntity implements Nameable, Tier
             return;
         }
         if (level instanceof ServerLevel && blockState.isRandomlyTicking() && level.tickRateManager().runsNormally() &&
-                level.getRandom().nextInt(Mth.clamp(4096 / (speed * Config.INSTANCE.random_tick_rate), 1, 4096)) < randomTicks) {
+                level.getRandom().nextInt(Math.clamp(4096 / (speed * Config.INSTANCE.random_tick_rate), 1, 4096)) < randomTicks) {
             blockState.randomTick((ServerLevel) level, pos, level.getRandom());
         }
         if (!(block instanceof EntityBlock entityBlock)) {

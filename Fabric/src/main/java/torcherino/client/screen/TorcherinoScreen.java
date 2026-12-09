@@ -1,9 +1,9 @@
 package torcherino.client.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -140,19 +140,19 @@ public final class TorcherinoScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int x, int y, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor context) {
         this.extractTransparentBackground(context);
-        this.renderBg(context, x, y, partialTicks);
+        this.renderBg(context);
     }
 
-    protected void renderBg(GuiGraphicsExtractor context, int x, int y, float partialTicks) {
-        context.blit(RenderPipelines.GUI_TEXTURED, SCREEN_TEXTURE, left, top, 0,0, screenWidth,screenHeight, 256, 256);
+    protected void renderBg(GuiGraphicsExtractor context) {
+        context.blit(GuiPipeline.TEXTURED, SCREEN_TEXTURE, left, top, 0,0, screenWidth,screenHeight, 256, 256);
         context.text(font, cached_title, (int) ((width - font.width(cached_title)) / 2.0f), top + 6, -12566464,false);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int x, int y, float partialTicks) {
-        super.extractRenderState(context, x, y, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
     }
 
     @Override
