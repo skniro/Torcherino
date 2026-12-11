@@ -8,6 +8,7 @@
     "BlockStateBaseMixin"
   ],
   "client": [
+    "ParticleResourcesAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
