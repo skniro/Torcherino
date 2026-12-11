@@ -3,11 +3,11 @@ package torcherino.client.screen.widgets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -41,9 +41,9 @@ public abstract class StateButtonWidget extends Button {
 
 
     @Override
-    protected final void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks){
+    protected final void extractContents(GuiGraphicsExtractor context){
         if (visible) {
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITES.get(this.active, this.isHoveredOrFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
+            context.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(this.active, this.isHighlighted()), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
             context.item(this.getButtonIcon(),getX() + 2, getY() + 2);
             if (this.isHovered) {
                 context.setTooltipForNextFrame(this.getFont(), narrationMessage,getX() + 14, getY() + 18);
